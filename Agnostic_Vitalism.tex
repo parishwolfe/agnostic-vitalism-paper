@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+
+% ---- Fonts (XeTeX / Tectonic) ----------------------------------------------
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,
+  UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,
+  UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+
+% ---- Layout & packages ------------------------------------------------------
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{deepgreen}{HTML}{14614D}
+\definecolor{calloutbg}{HTML}{F1F5F4}
+
+% ---- PDF metadata -----------------------------------------------------------
+\hypersetup{
+  pdftitle={Agnostic Vitalism: Intrinsic Agency and the Limits of Biological Explanation},
+  pdfauthor={Parish Wolfe},
+  pdfsubject={Intrinsic Agency and the Limits of Biological Explanation},
+  pdfkeywords={biological agency, vitalism, emergence, free will, causal explanation, epistemic humility},
+  pdfcreator={Parish Wolfe},
+  hidelinks
+}
+
+% ---- Running header / footer ------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Agnostic Vitalism}
+\fancyhead[R]{\small Parish Wolfe \textperiodcentered{} 2026}
+\fancyfoot[C]{\footnotesize CC BY 4.0 \textperiodcentered{} DOI: 10.5281/zenodo.25587367 \textperiodcentered{} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\itshape Agnostic Vitalism}%
+  \fancyhead[R]{\small Parish Wolfe \textperiodcentered{} 2026}%
+  \fancyfoot[C]{\footnotesize CC BY 4.0 \textperiodcentered{} DOI: 10.5281/zenodo.25587367 \textperiodcentered{} \thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+% ---- Callout box ------------------------------------------------------------
+\newsavebox{\calloutcontent}
+\newenvironment{calloutbox}[1]{%
+  \par\vspace{0.7em}%
+  \noindent
+  \begin{lrbox}{\calloutcontent}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    {\sffamily\small\bfseries\color{deepgreen}#1}\par\vspace{0.35em}%
+    \itshape
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{deepgreen}{calloutbg}{\usebox{\calloutcontent}}%
+  \par\vspace{0.7em}%
+}
+
+\begin{document}
+
+% ---- Title block ------------------------------------------------------------
+\begin{center}
+  {\LARGE\bfseries Agnostic Vitalism\par}
+  \vspace{0.6em}
+  {\large\itshape Intrinsic Agency and the Limits of Biological Explanation\par}
+  \vspace{1.0em}
+  {\large Parish Wolfe \textperiodcentered{} December 22, 2026\par}
+  \vspace{0.4em}
+  {\small ORCID: 0009-0001-6178-0720 \quad\textperiodcentered\quad \url{https://orcid.org/0009-0001-6178-0720}\par}
+  \vspace{0.2em}
+  {\small DOI: 10.5281/zenodo.25587367 \quad\textperiodcentered\quad \url{https://doi.org/10.5281/zenodo.25587367}\par}
+  \vspace{0.2em}
+  {\small Licensed under CC BY 4.0 \quad\textperiodcentered\quad \url{https://creativecommons.org/licenses/by/4.0/}\par}
+\end{center}
+
+\vspace{0.4em}
+\hrule
+\vspace{1.0em}
+
+% ---- Abstract ---------------------------------------------------------------
+\section*{Abstract}
+Living systems sense conditions, regulate themselves, and alter their own trajectories across scales of organization, from single cells to human beings. These capacities have increasingly detailed biological explanations. Whether their causal basis is exhausted by those explanations remains a distinct philosophical question. This paper proposes agnostic vitalism as a provisional stance toward that question, and intrinsic agency as the possibility that living systems possess a causal capacity, denoted $\psi$, whose ultimate basis remains undetermined. The proposal distinguishes observable biological agency from an additional, empirically unestablished causal principle. It extends the author’s earlier account of human volition to a hypothesis of continuity across life while retaining emergence, undiscovered physical mechanisms, and irreducible agency as competing possibilities. The paper outlines conditions under which an independent $\psi$ could become empirically meaningful and situates the proposal within a wider philosophy of epistemic restraint.
+
+\vspace{0.2em}
+{\small\textbf{Keywords:} biological agency, vitalism, emergence, free will, causal explanation, epistemic humility\par}
+
+% ---- 1 ----------------------------------------------------------------------
+\section{Introduction}
+
+A seed germinates, a bacterium moves toward a nutrient, and a person deliberates about a future course of action. Each system changes its relation to its surroundings through activity arising within its own organization. These examples differ radically in complexity, yet all invite a common question: what accounts for a living system’s capacity to influence its own future?
+
+In Recursive Agency [1], $\psi$ represents volitional agency in human choice. The present paper extends that inquiry beyond deliberation. It asks whether volition could be a sophisticated expression of a more general capacity shared by living systems, and whether that capacity is fully accounted for by physical organization. This is a theoretical and philosophical proposal; it reports no experimental confirmation of an independent $\psi$.
+
+% ---- 2 ----------------------------------------------------------------------
+\section{The continuity of biological agency}
+
+The philosophical question of what distinguishes living from nonliving systems predates modern biology. Historical vitalism encompassed several positions suspicious of a fully mechanistic account of life [2]. Contemporary research has made appeals to a separate vital force unnecessary for explaining many biological processes. Agnostic vitalism, as used here, retains the question of explanatory completeness without adopting a historically specified force or treating present uncertainty as evidence for one.
+
+Autopoiesis describes living organization through the processes that sustain and reproduce its own constituents [3]. Related work treats organisms as networks of mutually dependent constraints that maintain their organization while remaining open to exchanges of matter and energy [4]. Theories of biological agency emphasize individuality, internally generated activity, and regulation relative to the organism’s own conditions of viability [5]. These accounts supply a functional basis for agency without requiring subjective experience.
+
+\subsection{Cells, plants, and animals}
+
+Bacterial chemotaxis is a well-studied case. In Escherichia coli, changes in how frequently the bacterium changes direction bias movement toward favorable chemical conditions [6]. In plants, chemical cues released through roots can alter neighboring plants’ growth and other responses [7]. These observations establish environmental sensing and regulation. Claims that trees intentionally warn or preferentially assist one another through fungal networks require particular caution [8].
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{System} & \textbf{Observable activity} & \textbf{Inference permitted} \\
+\midrule
+\textbf{Bacterium} & Chemotaxis and metabolic regulation & Minimal adaptive activity \\
+\textbf{Plant} & Directional growth and chemical signaling & Regulation without established sentience \\
+\textbf{Animal} & Learning and behavioral adjustment & Species-specific agency \\
+\textbf{Human} & Deliberation and self-regulation & Reflective agency \\
+\textbf{Dead wood} & Passive changes under external conditions & No active organism-level regulation \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+{\footnotesize\itshape Table 1. Illustrative cases of functional agency. No entry establishes an independent $\psi$.}
+\end{center}
+
+No uniform degree of sophistication is assumed. Plant responsiveness does not establish subjective consciousness; its attribution to plants is disputed [9]. The proposed continuity concerns agency across life, including where deliberation cannot be inferred.
+
+% ---- 3 ----------------------------------------------------------------------
+\section{Intrinsic agency and the $\psi$ hypothesis}
+
+\begin{calloutbox}{WORKING HYPOTHESIS}
+All living systems may possess an intrinsic capacity to participate in the determination of their subsequent states. The ontological basis of this capacity is designated $\psi$ and remains open to investigation.
+\end{calloutbox}
+
+Two propositions must be separated. Functional agency is the demonstrable capacity of a system to regulate its activity through its organization, given a changing environment. The stronger $\psi$ hypothesis proposes that some aspect of this capacity could be irreducible to the physical processes presently invoked to explain it. A successful account of functional agency may satisfy the first proposition while leaving the second untested. The hypothesis does not presuppose consciousness, a soul, or a particular supernatural mechanism.
+
+\subsection{Competing causal accounts}
+
+A physical account may regard agency as arising through ordinary biological organization, even when organism-level concepts remain useful. An expanded physical account may identify mechanisms or principles absent from present models. A strong emergentist or independent-causation account may posit genuinely novel causal powers [10]. These are different claims. An unexplained physical mechanism would not establish irreducibility in principle. Conversely, the success of a particular physical model does not by itself demonstrate the completeness of all physical explanation.
+
+\subsection{A schematic causal formulation}
+
+Let $X$ denote the physical state of an organism at a chosen time, $E$ its environmental conditions over an interval, and $A$ an observable trajectory or action. Compare a baseline physical model with a model permitting an additional causal input $\psi$.
+\[
+  P_0(A \mid X, E) \qquad \text{versus} \qquad P_1(A \mid X, E, \psi)
+\]
+
+This notation introduces no estimated parameter, unit, or distribution for $\psi$. If $\psi$ is an independent causal contribution, its presence must have implications for outcomes after the relevant physical dependencies are accounted for. If the two formulations yield identical observable distributions under every feasible intervention, the proposed distinction cannot be resolved empirically by those observations.
+
+\subsection{From life to volition}
+
+Human volitional agency in Recursive Agency [1] is a possible special case of intrinsic agency. The continuity conjecture is that reflective choice may elaborate a capacity already present in simpler living systems. This would require demonstrating more than shared functional organization before establishing a common independent cause.
+
+% ---- 4 ----------------------------------------------------------------------
+\section{Boundaries and empirical implications}
+
+The hypothesis should apply to living systems as organized entities, including plants and microorganisms, without assuming that every piece of formerly living material remains an agent. Dead wood offers a useful contrast with tissue capable of sustaining life. A dormant seed challenges any criterion based solely on present motion or growth: an organism may retain the capacity to resume regulated development without expressing it visibly at a particular time. Marginal cases such as viruses, protocells, and artificial life remain open because the boundaries of life and agency are themselves contested [2, 5].
+
+\subsection{A proposed empirical program}
+
+A viable research program would first establish observable variables independently of the $\psi$ conjecture. For bacteria, measure movement under controlled chemical gradients with repeated trials across known metabolic states. For plants, measure growth trajectory and resource allocation after randomized changes in light or nutrient availability. For human beings, record intended choices, physiological state, available alternatives, execution, and outcomes as distinct events [1].
+
+Fit mechanistic models using known regulatory variables, compare them with models that accommodate measured heterogeneity and stochastic effects, and evaluate predictions on held-out interventions. Replicate across laboratories and relevant biological scales. Such studies can improve causal models of agency and test proposed regulatory pathways. They cannot, on their own, establish a nonphysical cause.
+
+\subsection{Standards for an independent $\psi$}
+
+To become a discriminable scientific hypothesis, an independent $\psi$ must be constrained by a model specifying when it acts, what outcome distribution it alters, and which observations would count against it. Its proposed effects should be identifiable from independently justified evidence and predictions. Simply adding a flexible term to explain every unexpected result would guarantee a fit while destroying the value of the test.
+
+\begin{calloutbox}{EVIDENTIAL CONSTRAINT}
+An unexplained residual may motivate further investigation. It is neither a measurement of $\psi$ nor evidence, by itself, of an independent causal principle.
+\end{calloutbox}
+
+Even a reproducible failure of current models would support further model development before establishing a departure from physical causation. Observational limitations, imperfect control of physical states, omitted mechanisms, and model misspecification are substantial alternatives. If no possible observation can distinguish the causal interpretations, agnostic vitalism remains a philosophical stance with no independently established empirical prediction.
+
+% ---- 5 ----------------------------------------------------------------------
+\section{Epistemic limits and the wider question}
+
+The scope of the inquiry extends beyond biology without requiring that all unresolved questions represent the same entity. Free will, subjective experience, and ultimate origins raise distinct explanatory problems. Agent-causal theories of free will explicitly entertain the agent as an originator of decisions [11]. Compatibilist accounts permit meaningful agency within a causally governed world. Neither disagreement is settled merely by demonstrating the mechanisms of a bacterium’s movement or a plant’s growth. Similarly, Chalmers’s formulation of the problem of subjective experience [12] concerns why experience accompanies some processes; it does not demonstrate that all living systems experience the world or that $\psi$ is a soul.
+
+Scientific knowledge is corrigible. Evidence may support a class of explanations without uniquely establishing its ontology [13]. McGinn’s proposal of cognitive closure raises a further possibility: some explanations may be inaccessible to a given kind of mind [14]. Human capacities, even augmented by instruments and computation, carry no demonstrated guarantee of exhaustively comprehending reality. Yet current ignorance is also insufficient to establish permanent unknowability. The limitations of an individual lifetime, a civilization’s present knowledge, and human cognition in principle are different claims.
+
+The same restraint applies to cosmology. The many-worlds interpretation, for example, offers a serious account of quantum mechanics in which the universal quantum state evolves according to a continuous law [15]. It does not determine whether a separate life-associated causal principle exists. An account in which a sufficiently advanced extraterrestrial intelligence created or influenced terrestrial life would likewise leave open the origin of that intelligence and the background conditions enabling its existence. Neither the completeness of physical causation nor the existence of an ultimate creator follows from the appeal to an explanatory model alone. The deeper question of why anything exists, or whether absolute nonexistence is even possible, remains a subject of metaphysical inquiry [16].
+
+% ---- 6 ----------------------------------------------------------------------
+\section{Conclusion}
+
+Agnostic vitalism proposes a disciplined suspension of judgment about the ultimate basis of life’s agency. It accepts and encourages mechanistic investigation while preserving the possibility that a fuller account of living causation has yet to be developed. The continuity hypothesis directs attention to what cells, plants, animals, and humans share without equating their experiences or capacities.
+
+The value of $\psi$ lies in the question it keeps open. It should be retained only as long as its interpretation remains explicit, its evidential status honest, and its possible scientific implications distinguishable from established biology. Wonder and empirical rigor can coexist when confidence remains proportionate to the evidence.
+
+% ---- References -------------------------------------------------------------
+\section*{References}
+\begin{sloppypar}
+\begin{list}{}{\setlength{\leftmargin}{2.4em}\setlength{\itemindent}{-2.4em}%
+  \setlength{\itemsep}{0.45em}\setlength{\parsep}{0pt}}
+  \item[{[1]}] Wolfe, P. (2026). \emph{Recursive Agency: Human Behavior as a Recursive, State-Dependent Process}. Independent theoretical manuscript.
+  \item[{[2]}] Mariscal, C. (2026). Life. \emph{The Stanford Encyclopedia of Philosophy} (Spring 2026 ed.). \url{https://plato.stanford.edu/archives/spr2026/entries/life/}
+  \item[{[3]}] Maturana, H. R., \& Varela, F. J. (1980). \emph{Autopoiesis and Cognition: The Realization of the Living}. D. Reidel. \url{https://doi.org/10.1007/978-94-009-8947-4}
+  \item[{[4]}] Montévil, M., \& Mossio, M. (2015). Biological organisation as closure of constraints. \emph{Journal of Theoretical Biology, 372}, 179–191. \url{https://doi.org/10.1016/j.jtbi.2015.02.029}
+  \item[{[5]}] Barandiaran, X. E., Di Paolo, E. A., \& Rohde, M. (2009). Defining agency: Individuality, normativity, asymmetry, and spatio-temporality in action. \emph{Adaptive Behavior, 17}(5), 367–386. \url{https://doi.org/10.1177/1059712309343819}
+  \item[{[6]}] Berg, H. C., \& Brown, D. A. (1972). Chemotaxis in Escherichia coli analysed by three-dimensional tracking. \emph{Nature, 239}, 500–504. \url{https://doi.org/10.1038/239500a0}
+  \item[{[7]}] Wang, N.-Q., Kong, C.-H., Wang, P., \& Meiners, S. J. (2021). Root exudate signals in plant–plant interactions. \emph{Plant, Cell \& Environment, 44}(4), 1044–1058. \url{https://doi.org/10.1111/pce.13892}
+  \item[{[8]}] Karst, J., Jones, M. D., \& Hoeksema, J. D. (2023). Positive citation bias and overinterpreted results lead to misinformation on common mycorrhizal networks in forests. \emph{Nature Ecology \& Evolution, 7}, 501–511. \url{https://doi.org/10.1038/s41559-023-01986-1}
+  \item[{[9]}] Taiz, L., Alkon, D., Draguhn, A., Murphy, A., Blatt, M., Hawes, C., Thiel, G., \& Robinson, D. G. (2019). Plants neither possess nor require consciousness. \emph{Trends in Plant Science, 24}(8), 677–687. \url{https://doi.org/10.1016/j.tplants.2019.05.008}
+  \item[{[10]}] O’Connor, T. (2021). Emergent properties. \emph{The Stanford Encyclopedia of Philosophy} (Winter 2021 ed.). \url{https://plato.stanford.edu/archives/win2021/entries/properties-emergent/}
+  \item[{[11]}] Clarke, R., Capes, J., \& Swenson, P. (2026). Incompatibilist (nondeterministic) theories of free will. \emph{The Stanford Encyclopedia of Philosophy} (Winter 2026 ed.). \url{https://plato.stanford.edu/archives/win2026/entries/incompatibilism-theories/}
+  \item[{[12]}] Chalmers, D. J. (1995). Facing up to the problem of consciousness. \emph{Journal of Consciousness Studies, 2}(3), 200–219. \url{https://consc.net/papers/facing.pdf}
+  \item[{[13]}] Stanford, K. (2023). Underdetermination of scientific theory. \emph{The Stanford Encyclopedia of Philosophy} (Summer 2023 ed.). \url{https://plato.stanford.edu/archives/sum2023/entries/scientific-underdetermination/}
+  \item[{[14]}] McGinn, C. (1989). Can we solve the mind–body problem? \emph{Mind, 98}(391), 349–366. \url{https://doi.org/10.1093/mind/XCVIII.391.349}
+  \item[{[15]}] Vaidman, L. (2026). Many-worlds interpretation of quantum mechanics. \emph{The Stanford Encyclopedia of Philosophy} (Fall 2026 ed.). \url{https://plato.stanford.edu/archives/fall2026/entries/qm-manyworlds/}
+  \item[{[16]}] Sorensen, R. (2023). Nothingness. \emph{The Stanford Encyclopedia of Philosophy} (Spring 2023 ed.). \url{https://plato.stanford.edu/archives/spr2023/entries/nothingness/}
+\end{list}
+\end{sloppypar}
+
+\end{document}

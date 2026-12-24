@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use or reference this work, please cite it using the metadata below."
+type: article
+title: "Agnostic Vitalism"
+authors:
+  - family-names: "Wolfe"
+    given-names: "Parish"
+    orcid: "https://orcid.org/0009-0001-6178-0720"
+date-released: 2026-12-24
+version: "v1.0.0"
+doi: "10.5281/zenodo.25587367"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25587367"
+    description: "Zenodo archival DOI"
+repository-code: "https://github.com/parishwolfe/agnostic-vitalism-paper"
+url: "https://parishwolfe.github.io/agnostic-vitalism-paper/"
+abstract: "Living systems sense conditions, regulate themselves, and alter their own trajectories across scales of organization, from single cells to human beings. These capacities have increasingly detailed biological explanations. Whether their causal basis is exhausted by those explanations remains a distinct philosophical question. This paper proposes agnostic vitalism as a provisional stance toward that question, and intrinsic agency as the possibility that living systems possess a causal capacity, denoted ψ, whose ultimate basis remains undetermined. The proposal distinguishes observable biological agency from an additional, empirically unestablished causal principle. It extends the author’s earlier account of human volition to a hypothesis of continuity across life while retaining emergence, undiscovered physical mechanisms, and irreducible agency as competing possibilities. The paper outlines conditions under which an independent ψ could become empirically meaningful and situates the proposal within a wider philosophy of epistemic restraint."
+keywords:
+  - "biological agency"
+  - "vitalism"
+  - "emergence"
+  - "free will"
+  - "causal explanation"
+  - "epistemic humility"
+license: CC-BY-4.0
+license-url: "https://creativecommons.org/licenses/by/4.0/"
